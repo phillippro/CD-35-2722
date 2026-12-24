@@ -10,3 +10,5 @@ __pycache__/
 /robustness/
 /gaia_only/
 /hoy_comparison/
+/A_epoch.xml
+/ab_fit/

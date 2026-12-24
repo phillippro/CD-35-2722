@@ -2,13 +2,19 @@
 
 Can Gaia independently confirm the 171-day RV signal around the brown dwarf CD−35 2722 B? This exploratory analysis finds insufficient sensitivity at the predicted edge-on amplitude. It combines the 23 published velocities with 143 accepted Gaia CCD measurements grouped into 16 transits.
 
-## Does Gaia alone show an exomoon?
+## Does a joint fit of A and B help?
+
+[The joint Gaia DR4 analysis](JOINT_AB.md) uses 84 transits of A and 16 of B. Sharing parallax and fitting the wide binary motion increases the expected edge-on S/N of the 171-day signal by **13%**, from 0.146 to 0.165. The two-signal versus one-signal likelihood ratio is **0.978**. The blind search has a global false-alarm probability of 25.6%. Neither test identifies an exomoon.
+
+[Expected sensitivity](results/ab/sensitivity.png) · [Joint model checks](results/ab/sensitivity.csv) · [Bound wide orbit](results/ab/bound.csv)
+
+## Does Gaia alone show an exomoon in B's transits?
 
 [The Gaia-only search](GAIA_ONLY.md) found no significant circular orbit between six hours and 1,719 days. Noise produced a peak at least as strong in 49% of full searches. With only 16 transits the data cannot rule out small orbits. This test uses no radial velocities or externally chosen period.
 
 [Periodogram and noise calibration](results/gaia_only/search.png) · [Peak statistics](results/gaia_only/peaks.csv) · [Injection tests](results/gaia_only/injections.csv)
 
-## Can Gaia distinguish the published one- and two-satellite fits?
+## Can B alone distinguish the published one- and two-satellite fits?
 
 [Comparing the two complete Hoy et al. predictions](HOY_COMPARISON.md) gives a Gaia likelihood ratio of **0.976 for two signals versus one** after averaging over a shared isotropic orbital plane. The two fits are effectively tied. This comparison conditions on the published RV parameters and uses only Gaia to score the predictions.
 
@@ -68,6 +74,6 @@ At 0.224 mas the fixed-period recovery rate is close to the nominal 1% false-ala
 ## Data and attribution
 
 - [Hoy et al. (2026), Nature](https://doi.org/10.1038/s41586-026-10751-w), Figure 1 source data, RV_data sheet. [Authors' repository](https://github.com/kevinmhoy/Nature_Hoy-2026).
-- [ESA Gaia Archive](https://gea.esac.esa.int/archive/), DR4 epoch astrometry for source 2885863400350524160. This work uses data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). [Gaia credits and funding acknowledgements](https://www.cosmos.esa.int/web/gaia-users/credits).
+- [ESA Gaia Archive](https://gea.esac.esa.int/archive/), DR4 epoch astrometry for sources 2885863400349980288 (A) and 2885863400350524160 (B). This work uses data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). [Gaia credits and funding acknowledgements](https://www.cosmos.esa.int/web/gaia-users/credits).
 
 The download script retrieves observations from the original providers. Their respective terms apply.
