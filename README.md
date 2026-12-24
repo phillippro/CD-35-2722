@@ -8,6 +8,10 @@ Can Gaia independently confirm the 171-day RV signal around the brown dwarf CD�
 
 [Periodogram and noise calibration](results/gaia_only/search.png) · [Peak statistics](results/gaia_only/peaks.csv) · [Injection tests](results/gaia_only/injections.csv)
 
+## Can Gaia distinguish the published one- and two-satellite fits?
+
+[Comparing the two complete Hoy et al. predictions](HOY_COMPARISON.md) gives a Gaia likelihood ratio of **0.976 for two signals versus one** after averaging over a shared isotropic orbital plane. The two fits are effectively tied. This comparison conditions on the published RV parameters and uses only Gaia to score the predictions.
+
 ## What changes when Gaia is included?
 
 For a dark companion and a fixed host mass of 37 Jupiter masses, the marginal one-sided 95% credible bounds are
