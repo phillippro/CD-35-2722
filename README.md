@@ -2,6 +2,12 @@
 
 Can Gaia independently confirm the 171-day RV signal around the brown dwarf CD−35 2722 B? This exploratory analysis finds insufficient sensitivity at the predicted edge-on amplitude. It combines the 23 published velocities with 143 accepted Gaia CCD measurements grouped into 16 transits.
 
+## Does Gaia alone show an exomoon?
+
+[The Gaia-only search](GAIA_ONLY.md) found no significant circular orbit between six hours and 1,719 days. Noise produced a peak at least as strong in 49% of full searches. With only 16 transits the data cannot rule out small orbits. This test uses no radial velocities or externally chosen period.
+
+[Periodogram and noise calibration](results/gaia_only/search.png) · [Peak statistics](results/gaia_only/peaks.csv) · [Injection tests](results/gaia_only/injections.csv)
+
 ## What changes when Gaia is included?
 
 For a dark companion and a fixed host mass of 37 Jupiter masses, the marginal one-sided 95% credible bounds are
