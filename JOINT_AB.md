@@ -59,6 +59,12 @@ I impose a negative orbital energy, uniform line-of-sight separation between plu
 
 [Two independent scrambled Sobol integrations](results/ab/bound.csv) of 524,288 samples each give two-to-one ratios of 1.045 and 1.041. Taking 0.45 solar masses for A gives 1.019 and 1.018. The free fit with the same fixed noise scales gives 0.985. The small change of preference reinforces the lack of discrimination.
 
+## Using the portable skill
+
+The [portable fit](.agents/skills/gaia-joint-astrometry/SKILL.md) independently recovers the model comparison by carrying the full covariance of A’s shared parameters into B’s fit. Its time origin for position and velocity is J2017.5 (JD 2457936.875 TCB). The original analysis uses a convenient pivot at JD 2457937.375 TCB, half a day later. The choice shifts each projected relative proper-motion component by less than 0.0003 mas/yr in the accelerated model. Refitting the linear terms leaves the free-acceleration template comparisons invariant.
+
+For the [same predictions](.agents/skills/gaia-joint-astrometry/references/templates.md#regression-example), the portable two-to-one likelihood ratio is 0.978008. Adding `--bound-total-msun 0.435327254499451 --draw-power 19 --seed 42` to the example gives 1.045 and 1.041 with Kepler propagation and seeds 42 and 43. These are independent checks of the short-arc calculation. The portable blind search uses a uniform frequency grid with the requested endpoints and no additional band edges. Different orthonormal residual coordinates also change individual Gaussian noise draws. Compare peak locations and false-alarm probabilities within Monte Carlo uncertainty.
+
 ## Reproduce
 
 Run from the repository root. The fetcher validates existing A_epoch.xml and B_epoch.xml files or requests missing ones from ESA. The analysis requires no RV file.

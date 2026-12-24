@@ -44,9 +44,15 @@ In two sets of 1,999 simulations with no astrometric reflex, 11–12% of trials 
 
 [Posterior tails](results/limits.pdf) · [Fit output](results/fit.txt) · [Model assumptions](NOTES.txt) · [Earlier student report on sensitivity](results/CD35_2722_DR4_Epoch_Report.pdf)
 
+## Reuse the joint fit on another binary
+
+The [gaia-joint-astrometry skill](.agents/skills/gaia-joint-astrometry/SKILL.md) includes a standalone Python tool. Give it the reference star first and the star being searched second. It can test specific periods, run a blind search or compare orbital predictions with an optional bound binary model. It requires NumPy, SciPy and Astropy. The [worked example](.agents/skills/gaia-joint-astrometry/references/templates.md#regression-example) uses this project's data.
+
+In this repository, ask Codex to “Use `$gaia-joint-astrometry` to compare a joint fit of both Gaia epoch tables with a search of the secondary alone.” For another project, copy the [complete skill directory](.agents/skills/gaia-joint-astrometry/) into its [repository skills directory](https://developers.openai.com/codex/skills/) or run the Python script directly with paths to the new inputs.
+
 ## Reproduce the analysis
 
-Use Python 3.11 or newer in the repository root. The public archives must be reachable on the first run. If downloading manually, save the Gaia VOTable as B_epoch.xml and the first three numeric columns of RV_data as whitespace-separated rv.dat without a header (BJD, m/s, m/s). Run fetch.py to validate cached files.
+Use Python 3.11 or newer in the repository root. To reproduce the A+B results, follow the [joint Gaia instructions](JOINT_AB.md#reproduce). The commands below reproduce the original RV and B-only astrometric analysis. The public archives must be reachable the first time the files are downloaded. If downloading manually, save the Gaia VOTable as B_epoch.xml and the first three numeric columns of RV_data as whitespace-separated rv.dat without a header (BJD, m/s, m/s). Run fetch.py to validate cached files.
 
 ```sh
 python3 -m venv .venv

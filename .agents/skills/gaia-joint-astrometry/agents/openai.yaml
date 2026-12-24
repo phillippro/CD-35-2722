@@ -1,0 +1,4 @@
+interface:
+  display_name: "Joint Gaia Astrometry"
+  short_description: "Fit both members of a resolved Gaia binary"
+  default_prompt: "Use $gaia-joint-astrometry to compare a joint fit of both Gaia epoch tables with a single-source search for reflex motion."
