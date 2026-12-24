@@ -10,10 +10,21 @@ For a dark companion and a fixed host mass of 37 Jupiter masses, the marginal on
 |---|---:|---:|
 | RV, isotropic orientations | 3.24 | 18.2° |
 | RV and Gaia, isotropic | 4.28 | 13.9° |
+| RV and Gaia, isotropic with uncertain within-visit correlation | 3.68 | 16.1° |
 | RV and Gaia, isotropic with quadratic sky motion | 3.80 | 15.6° |
-| RV and Gaia, uniform folded angle | 16.84 | 4.1° |
+| RV and Gaia, uniform folded angle | 16.83 | 4.1° |
 
-Gaia broadens the isotropic mass bound. The orientation prior dominates the inference. The modest likelihood preference at low inclinations needs tests for scan-dependent errors, contamination by A and correlated noise. Gaia flags the catalogue astrometry as unreliable.
+The low-inclination preference weakens when we allow errors in nearby transits to be correlated. The orientation prior still has a larger effect. Gaia flags the catalogue astrometry as unreliable.
+
+## How sensitive is the result to Gaia errors?
+
+Four visits each included two transits about 1.8 hours apart. Giving their common correlation a uniform prior between zero and one changes the isotropic mass upper bound from **4.28 to 3.68 Jupiter masses**. With one pair omitted the upper tail becomes especially sensitive to how we estimate the noise. We retain all 16 transits in the main fit.
+
+In two sets of 1,999 simulations with no astrometric reflex, 11–12% of trials produced an upper bound at least as high as the observed independent-transit result. The simulations condition on the measured residual length and the RV fit.
+
+[Methods and interpretation](ROBUSTNESS.md) · [Sensitivity table](results/robustness/sensitivity.csv)
+
+![Mass upper bounds for alternative Gaia error models and each omitted visit](results/robustness/sensitivity_42.png)
 
 [Posterior tails](results/limits.pdf) · [Fit output](results/fit.txt) · [Model assumptions](NOTES.txt) · [Earlier student report on sensitivity](results/CD35_2722_DR4_Epoch_Report.pdf)
 
@@ -29,9 +40,14 @@ export MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1
 python fetch.py
 python joint.py > joint-output.txt
 python recovery.py > recovery-output.txt
+python robustness.py
+python plot_robustness.py
+python -m unittest discover -s tests -v
 ```
 
 The joint fit writes limits.pdf and prints posterior quantiles. The second run imports epoch_fit.py (called test.py in earlier materials) and produces accepted.csv, power.csv and power.png. Compare with the archived outputs in results/. The student report predates the joint fit and uses a free-phase sensitivity test. The 170.05-day period is a historical comparison only.
+
+The sensitivity runs write to `robustness/`. Use `python robustness.py --null 0` to skip the longer noise simulations. Archived results for seeds 42 and 2718 are in [results/robustness/](results/robustness/).
 
 ## Injection and recovery
 

@@ -6,3 +6,5 @@ __pycache__/
 /limits.pdf
 /power.*
 /accepted.csv
+
+/robustness/
